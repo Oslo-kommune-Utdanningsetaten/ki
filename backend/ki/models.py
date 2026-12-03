@@ -20,11 +20,11 @@ class Setting(models.Model):
 
 class Bot(models.Model):
     class reasoningEffortEnum(models.TextChoices):
-        NONE = 'none'
-        MINIMAL = 'minimal'
         LOW = 'low'
         MEDIUM = 'medium'
         HIGH = 'high'
+        XHIGH = 'xhigh'
+        MAX = 'max'
 
     class verbosityEnum(models.TextChoices):
         LOW = 'low'

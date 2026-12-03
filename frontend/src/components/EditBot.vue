@@ -42,11 +42,13 @@ const levels = [
   { id: 'vg3', name: 'Vg3' },
 ]
 const reasoningEffortOptions = [
-  { value: 'none', label: 'Ingen' },
-  { value: 'minimal', label: 'Minimal' },
+  // { value: 'none', label: 'Ingen' },
+  // { value: 'minimal', label: 'Minimal' },
   { value: 'low', label: 'Lav' },
   { value: 'medium', label: 'Moderat' },
   { value: 'high', label: 'Høy' },
+  { value: 'xhigh', label: 'Ekstra høy' },
+  { value: 'max', label: 'Maksimal' },
 ]
 const verbosityOptions = [
   { value: 'low', label: 'Lavt' },

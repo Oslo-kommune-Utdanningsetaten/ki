@@ -149,6 +149,7 @@ def app_config(request):
         'modelDescription': default_model_obj.model_description,
         'deploymentId': default_model_obj.deployment_id,
         'trainingCutoff': default_model_obj.training_cutoff,
+        'isReasoningModel': default_model_obj.is_reasoning_model,
     }
     is_external_user = request.userinfo.get('external_user', False)
     has_self_service = request.userinfo.get('has_self_service', False)
@@ -1020,7 +1021,7 @@ async def send_message(request):
         'model': bot_model_deployment_id,
     }
     if bot_model.is_reasoning_model:
-        azure_chat_parameters['reasoning_effort'] = bot.reasoning_effort if bot.reasoning_effort else bot.reasoningEffortEnum.MINIMAL
+        azure_chat_parameters['reasoning_effort'] = bot.reasoning_effort if bot.reasoning_effort else bot.reasoningEffortEnum.LOW
         azure_chat_parameters['verbosity'] = bot.verbosity if bot.verbosity else bot.verbosityEnum.LOW
     else:
         azure_chat_parameters['temperature'] = float(bot.temperature) if bot.temperature else 0.7
