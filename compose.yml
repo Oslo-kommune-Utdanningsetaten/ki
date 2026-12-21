@@ -27,8 +27,6 @@ services:
     restart: always
     ports:
       - 8080:8080
-    environment:
-      ADMINER_DESIGN: 'dracula'
     extra_hosts:
       - 'db:host-gateway'
     volumes:
@@ -36,18 +34,14 @@ services:
     profiles:
       - dev
       - prod
+    # Adminer 5's dracula design only ships adminer-dark.css, so ADMINER_DESIGN
+    # (which links designs/<name>/adminer.css) can't be used. Link it ourselves.
     command:
-      [
-        'php',
-        '-d',
-        'post_max_size=500M',
-        '-d',
-        'upload_max_filesize=500M',
-        '-S',
-        '0.0.0.0:8080',
-        '-t',
-        '/var/www/html',
-      ]
+      - sh
+      - -c
+      - |
+        ln -sf designs/dracula/adminer-dark.css adminer.css
+        exec php -d post_max_size=500M -d upload_max_filesize=500M -S 0.0.0.0:8080 -t /var/www/html
     depends_on:
       db:
         condition: service_healthy
